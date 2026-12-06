@@ -105,7 +105,7 @@
 
   <!-- Sticky Navigation Bar -->
   <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-espresso/10 no-print">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap items-center justify-between gap-y-2">
       <!-- Brand / Blog Name -->
       <a href="#" class="flex items-center gap-2.5 group">
         <span class="w-9 h-9 rounded-lg bg-gochujang text-parchment flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-gochujangDark transition">
@@ -118,7 +118,7 @@
       </a>
 
       <!-- Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-espressoMuted">
+      <nav class="hidden md:flex md:order-3 md:w-full md:justify-center md:gap-5 xl:order-none xl:w-auto xl:gap-7 items-center text-sm font-medium text-espressoMuted">
         <a href="#recette" class="hover:text-gochujang transition" data-i18n="navRecipe">Recette</a>
         <a href="#apropos" class="hover:text-gochujang transition" data-i18n="navAbout">Notes de l'auteur</a>
         <a href="#ingredients" class="hover:text-gochujang transition" data-i18n="navIngredients">Ingrédients</a>
@@ -127,7 +127,7 @@
       </nav>
 
       <!-- Action Buttons -->
-      <div class="flex items-center gap-2">
+      <div class="order-2 flex items-center gap-2">
         <!-- Bilingual FR / EN Language Switcher -->
         <div class="inline-flex rounded-lg bg-parchmentDark p-0.5 border border-espresso/15 shadow-xs" role="group" aria-label="Changer de langue / Switch language">
           <button type="button" id="lang-fr" onclick="setLanguage('fr')" class="px-2.5 py-1.5 rounded-md text-xs font-bold bg-gochujang text-parchment transition">
