@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Pâté Chinois « Jeyuk » au Beurre Noisette | Cuisine Fusion Québec-Corée</title>
+  
+  <!-- Google Fonts: Playfair Display for editorial serif headings & Inter for crisp body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome for clean culinary icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF7F2',
+            parchmentDark: '#F2ECE1',
+            espresso: '#231F20',
+            espressoMuted: '#5C5450',
+            gochujang: '#C84B31',
+            gochujangDark: '#A33822',
+            noisette: '#D49A3A',
+            noisetteLight: '#F4E5C8',
+            herb: '#3E563C',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom editorial styling & smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF7F2;
+      color: #231F20;
+    }
+
+    /* Custom checkbox styling */
+    .recipe-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid #D49A3A;
+      border-radius: 0.35rem;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .recipe-checkbox:checked {
+      background-color: #C84B31;
+      border-color: #C84B31;
+    }
+
+    .recipe-checkbox:checked::after {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 0.72rem;
+      color: #FAF7F2;
+    }
+
+    .ingredient-item.checked span {
+      text-decoration: line-through;
+      color: #8C827D;
+    }
+
+    /* Print optimization for dossier screenshots or PDF export */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-parchment text-espresso font-sans antialiased selection:bg-gochujang selection:text-white">
+
+  <!-- Top Editorial Publication Banner (Great for Dossier Proof of Publication) -->
+  <div class="bg-espresso text-parchment text-xs py-2 px-4 text-center tracking-wide">
+    <span class="inline-flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-noisette inline-block"></span>
+      <span data-i18n="topBanner">Publié dans la revue culinaire en ligne <strong>Cuisine Fusion Québec-Corée</strong> • Dossier Créatif & Recette Originale</span>
+    </span>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-espresso/10 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Blog Name -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-gochujang text-parchment flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-gochujangDark transition">
+          QC
+        </span>
+        <div class="leading-tight">
+          <span class="font-serif font-bold text-lg tracking-tight text-espresso block" data-i18n="brandTitle">Cuisine Fusion Québec-Corée</span>
+          <span class="text-[11px] uppercase tracking-widest text-espressoMuted hidden sm:block" data-i18n="brandSubtitle">Carnets Gastronomiques</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-espressoMuted">
+        <a href="#recette" class="hover:text-gochujang transition" data-i18n="navRecipe">Recette</a>
+        <a href="#apropos" class="hover:text-gochujang transition" data-i18n="navAbout">Notes de l'auteur</a>
+        <a href="#ingredients" class="hover:text-gochujang transition" data-i18n="navIngredients">Ingrédients</a>
+        <a href="#preparation" class="hover:text-gochujang transition" data-i18n="navPrep">Préparation</a>
+        <a href="#commentaires" class="hover:text-gochujang transition" data-i18n="navReviews">Avis (3)</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <!-- Bilingual FR / EN Language Switcher -->
+        <div class="inline-flex rounded-lg bg-parchmentDark p-0.5 border border-espresso/15 shadow-xs" role="group" aria-label="Changer de langue / Switch language">
+          <button type="button" id="lang-fr" onclick="setLanguage('fr')" class="px-2.5 py-1.5 rounded-md text-xs font-bold bg-gochujang text-parchment transition">
+            FR
+          </button>
+          <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-md text-xs font-bold text-espressoMuted hover:text-espresso transition">
+            EN
+          </button>
+        </div>
+
+        <button onclick="copyRecipeLink()" class="px-3 py-2 rounded-lg text-xs font-semibold border border-espresso/15 bg-white hover:bg-parchmentDark text-espresso transition inline-flex items-center gap-1.5 shadow-sm" title="Copier le lien / Copy link">
+          <i class="fa-solid fa-link text-gochujang"></i>
+          <span class="hidden sm:inline" id="copy-label">Partager</span>
+        </button>
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-espresso text-parchment hover:bg-gochujang transition inline-flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-print"></i>
+          <span class="hidden sm:inline" data-i18n="printBtn">Imprimer / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="recette" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    
+    <!-- Breadcrumbs -->
+    <nav aria-label="Fil d'Ariane" class="text-xs text-espressoMuted mb-6 flex flex-wrap items-center gap-2">
+      <a href="#" class="hover:text-gochujang" data-i18n="crumbHome">Accueil</a>
+      <span>/</span>
+      <a href="#" class="hover:text-gochujang" data-i18n="crumbMains">Plats Principaux</a>
+      <span>/</span>
+      <a href="#" class="hover:text-gochujang" data-i18n="crumbClassics">Classiques Revisités</a>
+      <span>/</span>
+      <span class="text-espresso font-medium" data-i18n="crumbCurrent">Pâté Chinois « Jeyuk »</span>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
+      <!-- Left Column: Title, Badges, Subtitle, Metadata Bar -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Recipe Badges -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gochujang/10 text-gochujang border border-gochujang/20" data-i18n="badgeFusion">
+            <i class="fa-solid fa-pepper-hot mr-1"></i> Fusion Coréenne-Québécoise
+          </span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-noisetteLight text-espresso border border-noisette/30" data-i18n="badgeOriginal">
+            <i class="fa-solid fa-star text-noisette mr-1"></i> Recette Originale
+          </span>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-espresso leading-[1.12] tracking-tight" data-i18n="heroTitle">
+          Le Pâté Chinois «&nbsp;Jeyuk&nbsp;» au Beurre Noisette
+        </h1>
+
+        <!-- Editorial Subtitle -->
+        <p class="text-lg sm:text-xl text-espressoMuted leading-relaxed font-normal" data-i18n="heroSubtitle">
+          Une rencontre savoureuse entre le grand classique réconfortant du Québec et les saveurs épicées, sucrées et parfumées du <em>jeyuk bokkeum</em> coréen, couronnée d’une purée tamisée au beurre noisette.
+        </p>
+
+        <!-- Author & Rating Strip -->
+        <div class="flex flex-wrap items-center gap-4 pt-1 text-sm text-espressoMuted">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-noisette text-white font-serif font-bold flex items-center justify-center">
+              CF
+            </div>
+            <div>
+              <p class="font-semibold text-espresso leading-none" data-i18n="authorName">Création Culinaire Étudiante</p>
+              <p class="text-xs text-espressoMuted mt-0.5" data-i18n="authorMeta">Publié en ligne • Catégorie : Classique Revisité</p>
+            </div>
+          </div>
+          <span class="hidden sm:inline text-espresso/20">|</span>
+          <div class="flex items-center gap-1.5 text-noisette">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <span class="text-espresso font-semibold ml-1" data-i18n="ratingScore">5,0</span>
+            <span class="text-espressoMuted text-xs" data-i18n="ratingCount">(18 évaluations)</span>
+          </div>
+        </div>
+
+        <!-- Metadata Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-espresso/10 shadow-sm">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-parchmentDark flex items-center justify-center text-gochujang shrink-0">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-espressoMuted font-semibold" data-i18n="metaPrepLabel">Préparation</p>
+              <p class="font-bold text-espresso text-sm sm:text-base">35 min</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-parchmentDark flex items-center justify-center text-gochujang shrink-0">
+              <i class="fa-solid fa-fire-burner"></i>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-espressoMuted font-semibold" data-i18n="metaCookLabel">Cuisson</p>
+              <p class="font-bold text-espresso text-sm sm:text-base">35 min</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-parchmentDark flex items-center justify-center text-noisette shrink-0">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-espressoMuted font-semibold" data-i18n="metaServingsLabel">Portions</p>
+              <p class="font-bold text-espresso text-sm sm:text-base" id="hero-portions">6 portions</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-parchmentDark flex items-center justify-center text-herb shrink-0">
+              <i class="fa-solid fa-signal"></i>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-espressoMuted font-semibold" data-i18n="metaDiffLabel">Difficulté</p>
+              <p class="font-bold text-espresso text-sm sm:text-base" data-i18n="metaDiffValue">Facile</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Editorial Culinary Illustration & 3-Layer Cross-Section Diagram -->
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-espresso/10 shadow-md relative overflow-hidden">
+          <!-- Decorative corner ribbon -->
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-espressoMuted" data-i18n="diagramHeader">
+              <i class="fa-solid fa-layer-group text-gochujang mr-1.5"></i> Anatomie des 3 Étages
+            </span>
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-parchmentDark text-espresso" data-i18n="diagramTag">
+              Steak • Blé d'Inde • Patates
+            </span>
+          </div>
+
+          <!-- Visual CSS-Illustrated Cross-Section Diagram of the Casserole -->
+          <div class="bg-parchment rounded-2xl p-5 border border-espresso/10">
+            <!-- Garnish floating indicators -->
+            <div class="flex justify-center gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-herb/15 text-herb px-2.5 py-0.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-herb"></span> <span data-i18n="diagramGarnish1">Oignons verts ciselés</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-gochujang/15 text-gochujang px-2.5 py-0.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-gochujang"></span> <span data-i18n="diagramGarnish2">Paprika doux / Gochugaru</span>
+              </span>
+            </div>
+
+            <!-- Casserole Dish Illustration -->
+            <div class="relative mx-auto max-w-sm">
+              <!-- Layer 3: Golden Brown Butter Mashed Potatoes -->
+              <div class="relative bg-gradient-to-b from-[#DF9F3B] via-[#F3D58D] to-[#F7E3AC] rounded-t-2xl p-4 border-x-4 border-t-4 border-[#D6CEC2] shadow-inner">
+                <!-- Fork ridges CSS texture -->
+                <div class="flex justify-between opacity-30 mb-1.5 px-2">
+                  <div class="h-1 w-10 bg-amber-800 rounded-full"></div>
+                  <div class="h-1 w-12 bg-amber-800 rounded-full"></div>
+                  <div class="h-1 w-10 bg-amber-800 rounded-full"></div>
+                  <div class="h-1 w-12 bg-amber-800 rounded-full"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950/70 block" data-i18n="layer3Sub">3. Le Sommet Gratiné</span>
+                    <p class="font-serif font-bold text-espresso text-sm" data-i18n="layer3Title">Purée tamisée au beurre noisette</p>
+                  </div>
+                  <span class="text-xs font-bold bg-white/80 text-espresso px-2 py-0.5 rounded-md shadow-xs" data-i18n="layer3Badge">Dorée</span>
+                </div>
+              </div>
+
+              <!-- Layer 2: Sweet Creamed & Whole Kernel Corn -->
+              <div class="relative bg-gradient-to-r from-[#F6C844] via-[#FAD961] to-[#F4BE37] p-4 border-x-4 border-[#D6CEC2] border-t border-amber-500/30">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950/75 block" data-i18n="layer2Sub">2. Le Cœur Doux</span>
+                    <p class="font-serif font-bold text-espresso text-sm" data-i18n="layer2Title">Maïs en crème et en grains entiers</p>
+                  </div>
+                  <span class="text-xs font-bold bg-white/80 text-espresso px-2 py-0.5 rounded-md shadow-xs" data-i18n="layer2Badge">Équilibre</span>
+                </div>
+              </div>
+
+              <!-- Layer 1: Spicy Jeyuk Bokkeum Pork -->
+              <div class="relative bg-gradient-to-r from-[#9E2B19] via-[#C84B31] to-[#A8331D] rounded-b-2xl p-4 border-x-4 border-b-4 border-[#D6CEC2] text-parchment shadow-inner">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-parchment/80 block" data-i18n="layer1Sub">1. La Base Épicée</span>
+                    <p class="font-serif font-bold text-white text-sm" data-i18n="layer1Title">Porc épicé façon <em>jeyuk bokkeum</em></p>
+                  </div>
+                  <span class="text-xs font-bold bg-espresso/40 text-parchment px-2 py-0.5 rounded-md">Gochujang</span>
+                </div>
+              </div>
+
+              <!-- Baking Dish Handles -->
+              <div class="hidden sm:block absolute -left-3 top-1/2 -translate-y-1/2 w-3 h-10 bg-[#D6CEC2] rounded-l-md"></div>
+              <div class="hidden sm:block absolute -right-3 top-1/2 -translate-y-1/2 w-3 h-10 bg-[#D6CEC2] rounded-r-md"></div>
+            </div>
+
+            <p class="text-xs text-espressoMuted text-center mt-4 leading-relaxed" data-i18n="diagramCaption">
+              Une superposition fidèle à la tradition québécoise où la douceur du maïs tempère la chaleur parfumée du porc mariné.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Author's Note: À propos de cette création -->
+    <section id="apropos" class="mb-14">
+      <div class="bg-parchmentDark rounded-3xl p-7 sm:p-9 border border-noisette/25 relative">
+        <div class="flex flex-col md:flex-row gap-6 items-start">
+          <div class="w-12 h-12 rounded-2xl bg-gochujang text-parchment flex items-center justify-center text-xl shrink-0 shadow-sm">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso" data-i18n="aboutTitle">À propos de cette création</h2>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white text-espressoMuted border border-espresso/10" data-i18n="aboutBadge">Note de l'auteur</span>
+            </div>
+            <p class="text-espresso/90 leading-relaxed text-base" data-i18n="aboutP1">
+              Le pâté chinois traditionnel repose sur une trilogie emblématique de la cuisine familiale québécoise : <strong>steak, blé d’Inde, patates</strong>. Pour cette recette originale, j’ai souhaité préserver cette structure réconfortante en trois étages tout en y apportant une touche subtile inspirée de mon plat coréen préféré, le <strong><em>jeyuk bokkeum</em></strong> (porc sauté épicé au <em>gochujang</em>).
+            </p>
+            <p class="text-espresso/90 leading-relaxed text-base" data-i18n="aboutP2">
+              Pourquoi cette alliance fonctionne-t-elle si bien ? Le porc mariné au <em>gochujang</em>, à l’ail, au gingembre et à l’huile de sésame remplace le bœuf haché classique avec une profondeur umami légèrement relevée. La couche centrale de <strong>maïs sucré</strong> — ingrédient tout aussi apprécié au Québec que dans la cuisine coréenne moderne — adoucit naturellement le piquant. Enfin, la <strong>purée de pommes de terre Yukon Gold passée au tamis</strong> et montée au <strong>beurre noisette</strong> apporte une texture soyeuse et une croûte dorée irrésistible.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Recipe Grid: Ingredients (Left Sticky) & Preparation Steps (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      
+      <!-- LEFT COLUMN: Categorized Ingredients with Interactive Checkboxes & Serving Scaler -->
+      <aside id="ingredients" class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-espresso/10 shadow-sm lg:sticky lg:top-24">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-espresso/10">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso" data-i18n="ingTitle">Ingrédients</h2>
+            <p class="text-xs text-espressoMuted mt-1" data-i18n="ingSubtitle">Cochez les ingrédients au fil de la préparation</p>
+          </div>
+
+          <!-- 1x / 2x Serving Toggle -->
+          <div class="inline-flex rounded-xl bg-parchmentDark p-1 border border-espresso/10 no-print" role="group" aria-label="Ajuster les portions">
+            <button type="button" id="btn-1x" onclick="setMultiplier(1)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-espresso text-parchment transition">
+              1× (6 port.)
+            </button>
+            <button type="button" id="btn-2x" onclick="setMultiplier(2)" class="px-3 py-1.5 rounded-lg text-xs font-bold text-espressoMuted hover:text-espresso transition">
+              2× (12 port.)
+            </button>
+          </div>
+        </div>
+
+        <!-- Reset Checkboxes Action -->
+        <div class="flex justify-end mt-3 no-print">
+          <button type="button" onclick="resetCheckboxes()" class="text-xs text-gochujang hover:underline font-medium" data-i18n="resetBtn">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Tout décocher
+          </button>
+        </div>
+
+        <div class="space-y-7 mt-3">
+          <!-- Group 1: Spicy Pork Layer -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-gochujang mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-gochujang"></span>
+              <span data-i18n="ingGroup1">Pour la couche de porc épicé (jeyuk bokkeum) :</span>
+            </h3>
+            <ul class="space-y-2.5 text-sm text-espresso">
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="600 g (1,3 lb)" data-double-fr="1,2 kg (2,6 lb)" data-base-en="600 g (1.3 lb)" data-double-en="1.2 kg (2.6 lb)">600 g (1,3 lb)</strong> <span data-i18n="ing1_1">de porc haché maigre</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="1 gros" data-double-fr="2 gros" data-base-en="1 large" data-double-en="2 large">1 gros</strong> <span data-i18n="ing1_2">oignon jaune, émincé finement</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="3 gousses" data-double-fr="6 gousses" data-base-en="3 cloves" data-double-en="6 cloves">3 gousses</strong> <span data-i18n="ing1_3">d’ail, hachées</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="1 c. à soupe (15 ml)" data-double-fr="2 c. à soupe (30 ml)" data-base-en="1 tbsp (15 ml)" data-double-en="2 tbsp (30 ml)">1 c. à soupe (15 ml)</strong> <span data-i18n="ing1_4">de gingembre frais, râpé</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="2 c. à soupe (30 ml)" data-double-fr="4 c. à soupe (60 ml)" data-base-en="2 tbsp (30 ml)" data-double-en="4 tbsp (60 ml)">2 c. à soupe (30 ml)</strong> <span data-i18n="ing1_5">de pâte de piment coréenne (<em>gochujang</em>)</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="1 c. à soupe (15 ml)" data-double-fr="2 c. à soupe (30 ml)" data-base-en="1 tbsp (15 ml)" data-double-en="2 tbsp (30 ml)">1 c. à soupe (15 ml)</strong> <span data-i18n="ing1_6">de sauce soya</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="1 c. à soupe (15 ml)" data-double-fr="2 c. à soupe (30 ml)" data-base-en="1 tbsp (15 ml)" data-double-en="2 tbsp (30 ml)">1 c. à soupe (15 ml)</strong> <span data-i18n="ing1_7">de miel (ou de cassonade)</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="1 c. à thé (5 ml)" data-double-fr="2 c. à thé (10 ml)" data-base-en="1 tsp (5 ml)" data-double-en="2 tsp (10 ml)">1 c. à thé (5 ml)</strong> <span data-i18n="ing1_8">d’huile de sésame grillé</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="1 c. à soupe (15 ml)" data-double-fr="2 c. à soupe (30 ml)" data-base-en="1 tbsp (15 ml)" data-double-en="2 tbsp (30 ml)">1 c. à soupe (15 ml)</strong> <span data-i18n="ing1_9">d’huile végétale (pour la cuisson)</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span data-i18n="ing1_10">Poivre noir, au goût</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Group 2: Corn Layer -->
+          <div class="pt-4 border-t border-espresso/10">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-noisette mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-noisette"></span>
+              <span data-i18n="ingGroup2">Pour la couche de maïs :</span>
+            </h3>
+            <ul class="space-y-2.5 text-sm text-espresso">
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="1 boîte (398 ml)" data-double-fr="2 boîtes (796 ml)" data-base-en="1 can (398 ml)" data-double-en="2 cans (796 ml)">1 boîte (398 ml)</strong> <span data-i18n="ing2_1">de maïs en crème</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="1 boîte (341 ml)" data-double-fr="2 boîtes (682 ml)" data-base-en="1 can (341 ml)" data-double-en="2 cans (682 ml)">1 boîte (341 ml)</strong> <span data-i18n="ing2_2">de maïs en grains entiers, égoutté</span></span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Group 3: Brown Butter Mash -->
+          <div class="pt-4 border-t border-espresso/10">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-espresso mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+              <span data-i18n="ingGroup3">Pour la purée au beurre noisette :</span>
+            </h3>
+            <ul class="space-y-2.5 text-sm text-espresso">
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="1 kg (2,2 lb)" data-double-fr="2 kg (4,4 lb)" data-base-en="1 kg (2.2 lb)" data-double-en="2 kg (4.4 lb)">1 kg (2,2 lb)</strong> <span data-i18n="ing3_1">de pommes de terre Yukon Gold, pelées et coupées en cubes</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="60 g (¼ de tasse)" data-double-fr="120 g (½ tasse)" data-base-en="60 g (¼ cup)" data-double-en="120 g (½ cup)">60 g (¼ de tasse)</strong> <span data-i18n="ing3_2">de beurre non salé</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="125 ml (½ tasse)" data-double-fr="250 ml (1 tasse)" data-base-en="125 ml (½ cup)" data-double-en="250 ml (1 cup)">125 ml (½ tasse)</strong> <span data-i18n="ing3_3">de lait chaud</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span data-i18n="ing3_4">Sel et poivre blanc, au goût</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Group 4: Garnish -->
+          <div class="pt-4 border-t border-espresso/10">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-herb mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-herb"></span>
+              <span data-i18n="ingGroup4">Pour la garniture :</span>
+            </h3>
+            <ul class="space-y-2.5 text-sm text-espresso">
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="2" data-double-fr="4" data-base-en="2" data-double-en="4">2</strong> <span data-i18n="ing4_1">oignons verts, finement ciselés</span></span>
+              </li>
+              <li class="ingredient-item flex items-start gap-3">
+                <input type="checkbox" class="recipe-checkbox mt-0.5" onchange="toggleIngredient(this)" />
+                <span><strong data-base-fr="1 pincée" data-double-fr="2 pincées" data-base-en="1 pinch" data-double-en="2 pinches">1 pincée</strong> <span data-i18n="ing4_2">de paprika doux (ou de flocons de piment <em>gochugaru</em>)</span></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: Numbered Preparation Steps Grouped in 3 Parts -->
+      <section id="preparation" class="lg:col-span-7 space-y-8">
+        <div class="bg-white rounded-3xl p-6 sm:p-9 border border-espresso/10 shadow-sm">
+          <div class="pb-5 border-b border-espresso/10 mb-7">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso" data-i18n="prepTitle">Préparation</h2>
+            <p class="text-sm text-espressoMuted mt-1" data-i18n="prepSubtitle">Suivez les trois étapes clés pour un assemblage parfait</p>
+          </div>
+
+          <!-- Partie 1 -->
+          <div class="mb-9">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-noisetteLight text-espresso font-bold text-xs uppercase tracking-wider" data-i18n="part1Tag">
+                Partie 1
+              </span>
+              <h3 class="font-serif text-xl font-bold text-espresso" data-i18n="part1Title">
+                Préparer la purée de pommes de terre au beurre noisette
+              </h3>
+            </div>
+
+            <ol class="space-y-4">
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-espresso text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step1">
+                  <strong>Faire bouillir</strong> les cubes de pommes de terre dans une grande casserole d’eau salée pendant environ 15 à 20 minutes, jusqu’à ce qu’ils soient très tendres.
+                </p>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-espresso text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step2">
+                  <strong>Faire fondre</strong> le beurre dans une petite poêle à feu moyen en remuant constamment jusqu’à ce qu’il mousse, prenne une couleur ambrée et dégage une odeur de noisette. Retirer aussitôt du feu pour éviter qu’il ne brûle.
+                </p>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-espresso text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step3">
+                  <strong>Égoutter</strong> les pommes de terre et les passer à travers un tamis fin (ou un presse-purée) afin d’obtenir une texture parfaitement lisse et soyeuse.
+                </p>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-espresso text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step4">
+                  <strong>Incorporer</strong> le beurre noisette et le lait chaud à la purée. Assaisonner de sel et de poivre, puis réserver au chaud.
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Partie 2 -->
+          <div class="mb-9 pt-7 border-t border-espresso/10">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-gochujang/15 text-gochujang font-bold text-xs uppercase tracking-wider" data-i18n="part2Tag">
+                Partie 2
+              </span>
+              <h3 class="font-serif text-xl font-bold text-espresso" data-i18n="part2Title">
+                Cuire le porc façon <em>jeyuk bokkeum</em>
+              </h3>
+            </div>
+
+            <ol class="space-y-4">
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-gochujang text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step5">
+                  <strong>Préchauffer</strong> le four à 190 °C (375 °F).
+                </p>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-gochujang text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">6</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step6">
+                  <strong>Mélanger</strong> dans un petit bol le <em>gochujang</em>, la sauce soya, le miel et l’huile de sésame.
+                </p>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-gochujang text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">7</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step7">
+                  <strong>Chauffer</strong> l’huile végétale dans une grande poêle à feu moyen-vif. Faire revenir l’oignon émincé pendant 3 à 4 minutes jusqu’à ce qu’il devienne translucide.
+                </p>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-gochujang text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">8</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step8">
+                  <strong>Ajouter</strong> l’ail, le gingembre et le porc haché. Cuire en émiettant la viande à la cuillère de bois pendant 6 à 8 minutes, jusqu’à ce que le porc soit bien doré.
+                </p>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-gochujang text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">9</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step9">
+                  <strong>Verser</strong> la sauce au <em>gochujang</em> dans la poêle et bien mélanger. Laisser mijoter 2 minutes pour que la viande s’imprègne des saveurs, puis retirer du feu.
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Partie 3 -->
+          <div class="pt-7 border-t border-espresso/10">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-herb/15 text-herb font-bold text-xs uppercase tracking-wider" data-i18n="part3Tag">
+                Partie 3
+              </span>
+              <h3 class="font-serif text-xl font-bold text-espresso" data-i18n="part3Title">
+                Assembler et gratiner le pâté chinois
+              </h3>
+            </div>
+
+            <ol class="space-y-4">
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-herb text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">10</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step10">
+                  <strong>Étaler</strong> uniformément le mélange de porc épicé au fond d’un plat allant au four de 20 cm × 30 cm (8 po × 12 po).
+                </p>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-herb text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">11</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step11">
+                  <strong>Répartir</strong> le maïs en crème et le maïs en grains par-dessus la couche de viande.
+                </p>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-herb text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">12</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step12">
+                  <strong>Couvrir</strong> délicatement avec la purée de pommes de terre au beurre noisette et lisser le dessus à l’aide d’une spatule ou tracer des motifs à la fourchette.
+                </p>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-herb text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">13</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step13">
+                  <strong>Enfourner</strong> au centre du four pendant 25 minutes. Terminer la cuisson sous le gril (<em>broil</em>) pendant 2 à 3 minutes, jusqu’à ce que le dessus soit bien doré.
+                </p>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-7 h-7 rounded-full bg-herb text-parchment text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">14</span>
+                <p class="text-espresso/95 leading-relaxed" data-i18n="step14">
+                  <strong>Laisser reposer</strong> 5 minutes avant de servir, puis <strong>garnir</strong> d’oignons verts ciselés et d’une pincée de paprika.
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Chef's Tip Callout -->
+          <div class="mt-8 bg-parchment rounded-2xl p-5 border-l-4 border-noisette flex gap-3.5 items-start">
+            <i class="fa-solid fa-lightbulb text-noisette text-lg mt-0.5"></i>
+            <div class="text-sm">
+              <p class="font-bold text-espresso mb-1" data-i18n="tipTitle">Astuce du chef & Accompagnement</p>
+              <p class="text-espressoMuted leading-relaxed" data-i18n="tipBody">
+                Servez ce pâté chinois fusion avec les traditionnelles <strong>betteraves marinées</strong> du Québec ou une petite portion de <strong>kimchi</strong> croquant pour un contraste acidulé parfait.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reader Comments & Notes Section -->
+        <div id="commentaires" class="bg-white rounded-3xl p-6 sm:p-9 border border-espresso/10 shadow-sm">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-espresso" data-i18n="commentsTitle">Commentaires & Notes des lecteurs</h2>
+              <p class="text-xs text-espressoMuted mt-0.5" data-i18n="commentsSubtitle">Partagez votre expérience avec cette recette publiée en ligne</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-parchmentDark text-espresso font-bold text-xs" data-i18n="commentsCount">3 avis</span>
+          </div>
+
+          <!-- Existing Realistic French Comments -->
+          <div id="comments-list" class="space-y-4 mb-8">
+            <article class="p-4 rounded-2xl bg-parchment border border-espresso/5">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-espresso">Camille Tremblay</span>
+                  <span class="text-xs text-espressoMuted">• Montréal, QC</span>
+                </div>
+                <div class="text-noisette text-xs">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+              <p class="text-sm text-espresso/90 leading-relaxed" data-i18n="comment1">
+                Quelle idée géniale ! Le beurre noisette dans la purée tamisée rend le dessus ultra crémeux, et le maïs sucré équilibre parfaitement le goût du <em>gochujang</em>. Toute la famille a adoré !
+              </p>
+            </article>
+
+            <article class="p-4 rounded-2xl bg-parchment border border-espresso/5">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-espresso">Min-Jae Park</span>
+                  <span class="text-xs text-espressoMuted">• Québec, QC</span>
+                </div>
+                <div class="text-noisette text-xs">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+              <p class="text-sm text-espresso/90 leading-relaxed" data-i18n="comment2">
+                En tant que fan de <em>jeyuk bokkeum</em>, j’étais curieux de voir ce mariage avec le pâté chinois. Ce n’est pas trop éloigné de l’original, mais les épices réveillent vraiment le plat.
+              </p>
+            </article>
+
+            <article class="p-4 rounded-2xl bg-parchment border border-espresso/5">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-espresso">Olivier Gagnon</span>
+                  <span class="text-xs text-espressoMuted">• Sherbrooke, QC</span>
+                </div>
+                <div class="text-noisette text-xs">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+              <p class="text-sm text-espresso/90 leading-relaxed" data-i18n="comment3">
+                Recette super claire et facile à suivre ! Passer les pommes de terre au tamis fait toute la différence avant de passer sous le gril.
+              </p>
+            </article>
+          </div>
+
+          <!-- Interactive Comment Form -->
+          <form onsubmit="addComment(event)" class="pt-5 border-t border-espresso/10 space-y-3 no-print">
+            <h3 class="font-serif font-bold text-base text-espresso" data-i18n="formTitle">Laisser un commentaire</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="comment-name" required placeholder="Votre prénom" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-espresso/15 text-sm focus:outline-none focus:border-gochujang" />
+              <input type="text" id="comment-city" placeholder="Votre ville (ex. Laval, QC)" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-espresso/15 text-sm focus:outline-none focus:border-gochujang" />
+            </div>
+            <textarea id="comment-text" rows="2" required placeholder="Votre avis sur cette recette..." class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-espresso/15 text-sm focus:outline-none focus:border-gochujang"></textarea>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gochujang hover:bg-gochujangDark text-parchment text-xs font-bold uppercase tracking-wider transition shadow-sm" data-i18n="formSubmit">
+              Publier le commentaire
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Editorial Footer with Publication Metadata for Dossier Screenshots -->
+  <footer class="bg-espresso text-parchment/90 border-t border-espresso/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-parchment/15">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-lg bg-gochujang text-parchment flex items-center justify-center font-serif font-bold text-base">QC</span>
+            <span class="font-serif font-bold text-lg text-white" data-i18n="brandTitle">Cuisine Fusion Québec-Corée</span>
+          </div>
+          <p class="text-xs text-parchment/70 leading-relaxed" data-i18n="footerDesc">
+            Plateforme éditoriale dédiée aux rencontres culinaires entre le patrimoine québécois et les saveurs coréennes contemporaines.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-serif font-bold text-sm text-noisette uppercase tracking-wider mb-3" data-i18n="footerMetaTitle">Fiche de publication</h4>
+          <ul class="text-xs text-parchment/75 space-y-1.5">
+            <li data-i18n="footerMeta1"><strong>Titre :</strong> Le Pâté Chinois « Jeyuk » au Beurre Noisette</li>
+            <li data-i18n="footerMeta2"><strong>Structure :</strong> Ingrédients catégorisés & verbes à l'infinitif</li>
+            <li data-i18n="footerMeta3"><strong>Statut :</strong> Publié en ligne • Accès public</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif font-bold text-sm text-noisette uppercase tracking-wider mb-3" data-i18n="footerTagsTitle">Mots-clés de la recette</h4>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <span class="px-2.5 py-1 rounded-md bg-parchment/10">#PâtéChinois</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment/10">#JeyukBokkeum</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment/10">#BeurreNoisette</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment/10">#CuisineQuébécoise</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment/10">#FusionCoréenne</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-parchment/60 gap-3">
+        <p data-i18n="footerCopyright">© 2026 Cuisine Fusion Québec-Corée — Recette originale publiée sur le Web.</p>
+        <p>URL : <span class="underline text-parchment/80">https://cuisine-fusion-qc.ca/recettes/pate-chinois-jeyuk-beurre-noisette</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Vanilla JS for Bilingual FR/EN Toggle, Checkboxes, 1x/2x Scaler, Copy Link & Comments -->
+  <script>
+    let currentLang = 'fr';
+    let currentMultiplier = 1;
+
+    const translations = {
+      fr: {
+        topBanner: 'Publié dans la revue culinaire en ligne <strong>Cuisine Fusion Québec-Corée</strong> • Dossier Créatif & Recette Originale',
+        brandTitle: 'Cuisine Fusion Québec-Corée',
+        brandSubtitle: 'Carnets Gastronomiques',
+        navRecipe: 'Recette',
+        navAbout: "Notes de l'auteur",
+        navIngredients: 'Ingrédients',
+        navPrep: 'Préparation',
+        navReviews: 'Avis (3)',
+        shareBtn: 'Partager',
+        shareCopied: 'Lien copié !',
+        printBtn: 'Imprimer / PDF',
+        crumbHome: 'Accueil',
+        crumbMains: 'Plats Principaux',
+        crumbClassics: 'Classiques Revisités',
+        crumbCurrent: 'Pâté Chinois « Jeyuk »',
+        badgeFusion: '<i class="fa-solid fa-pepper-hot mr-1"></i> Fusion Coréenne-Québécoise',
+        badgeOriginal: '<i class="fa-solid fa-star text-noisette mr-1"></i> Recette Originale',
+        heroTitle: 'Le Pâté Chinois «&nbsp;Jeyuk&nbsp;» au Beurre Noisette',
+        heroSubtitle: 'Une rencontre savoureuse entre le grand classique réconfortant du Québec et les saveurs épicées, sucrées et parfumées du <em>jeyuk bokkeum</em> coréen, couronnée d’une purée tamisée au beurre noisette.',
+        authorName: 'Création Culinaire Étudiante',
+        authorMeta: 'Publié en ligne • Catégorie : Classique Revisité',
+        ratingScore: '5,0',
+        ratingCount: '(18 évaluations)',
+        metaPrepLabel: 'Préparation',
+        metaCookLabel: 'Cuisson',
+        metaServingsLabel: 'Portions',
+        metaDiffLabel: 'Difficulté',
+        metaDiffValue: 'Facile',
+        diagramHeader: '<i class="fa-solid fa-layer-group text-gochujang mr-1.5"></i> Anatomie des 3 Étages',
+        diagramTag: "Steak • Blé d'Inde • Patates",
+        diagramGarnish1: 'Oignons verts ciselés',
+        diagramGarnish2: 'Paprika doux / Gochugaru',
+        layer3Sub: '3. Le Sommet Gratiné',
+        layer3Title: 'Purée tamisée au beurre noisette',
+        layer3Badge: 'Dorée',
+        layer2Sub: '2. Le Cœur Doux',
+        layer2Title: 'Maïs en crème et en grains entiers',
+        layer2Badge: 'Équilibre',
+        layer1Sub: '1. La Base Épicée',
+        layer1Title: 'Porc épicé façon <em>jeyuk bokkeum</em>',
+        diagramCaption: 'Une superposition fidèle à la tradition québécoise où la douceur du maïs tempère la chaleur parfumée du porc mariné.',
+        aboutTitle: 'À propos de cette création',
+        aboutBadge: "Note de l'auteur",
+        aboutP1: 'Le pâté chinois traditionnel repose sur une trilogie emblématique de la cuisine familiale québécoise : <strong>steak, blé d’Inde, patates</strong>. Pour cette recette originale, j’ai souhaité préserver cette structure réconfortante en trois étages tout en y apportant une touche subtile inspirée de mon plat coréen préféré, le <strong><em>jeyuk bokkeum</em></strong> (porc sauté épicé au <em>gochujang</em>).',
+        aboutP2: 'Pourquoi cette alliance fonctionne-t-elle si bien ? Le porc mariné au <em>gochujang</em>, à l’ail, au gingembre et à l’huile de sésame remplace le bœuf haché classique avec une profondeur umami légèrement relevée. La couche centrale de <strong>maïs sucré</strong> — ingrédient tout aussi apprécié au Québec que dans la cuisine coréenne moderne — adoucit naturellement le piquant. Enfin, la <strong>purée de pommes de terre Yukon Gold passée au tamis</strong> et montée au <strong>beurre noisette</strong> apporte une texture soyeuse et une croûte dorée irrésistible.',
+        ingTitle: 'Ingrédients',
+        ingSubtitle: 'Cochez les ingrédients au fil de la préparation',
+        resetBtn: '<i class="fa-solid fa-rotate-left mr-1"></i> Tout décocher',
+        ingGroup1: 'Pour la couche de porc épicé (jeyuk bokkeum) :',
+        ing1_1: 'de porc haché maigre',
+        ing1_2: 'oignon jaune, émincé finement',
+        ing1_3: 'd’ail, hachées',
+        ing1_4: 'de gingembre frais, râpé',
+        ing1_5: 'de pâte de piment coréenne (<em>gochujang</em>)',
+        ing1_6: 'de sauce soya',
+        ing1_7: 'de miel (ou de cassonade)',
+        ing1_8: 'd’huile de sésame grillé',
+        ing1_9: 'd’huile végétale (pour la cuisson)',
+        ing1_10: 'Poivre noir, au goût',
+        ingGroup2: 'Pour la couche de maïs :',
+        ing2_1: 'de maïs en crème',
+        ing2_2: 'de maïs en grains entiers, égoutté',
+        ingGroup3: 'Pour la purée au beurre noisette :',
+        ing3_1: 'de pommes de terre Yukon Gold, pelées et coupées en cubes',
+        ing3_2: 'de beurre non salé',
+        ing3_3: 'de lait chaud',
+        ing3_4: 'Sel et poivre blanc, au goût',
+        ingGroup4: 'Pour la garniture :',
+        ing4_1: 'oignons verts, finement ciselés',
+        ing4_2: 'de paprika doux (ou de flocons de piment <em>gochugaru</em>)',
+        prepTitle: 'Préparation',
+        prepSubtitle: 'Suivez les trois étapes clés pour un assemblage parfait',
+        part1Tag: 'Partie 1',
+        part1Title: 'Préparer la purée de pommes de terre au beurre noisette',
+        step1: '<strong>Faire bouillir</strong> les cubes de pommes de terre dans une grande casserole d’eau salée pendant environ 15 à 20 minutes, jusqu’à ce qu’ils soient très tendres.',
+        step2: '<strong>Faire fondre</strong> le beurre dans une petite poêle à feu moyen en remuant constamment jusqu’à ce qu’il mousse, prenne une couleur ambrée et dégage une odeur de noisette. Retirer aussitôt du feu pour éviter qu’il ne brûle.',
+        step3: '<strong>Égoutter</strong> les pommes de terre et les passer à travers un tamis fin (ou un presse-purée) afin d’obtenir une texture parfaitement lisse et soyeuse.',
+        step4: '<strong>Incorporer</strong> le beurre noisette et le lait chaud à la purée. Assaisonner de sel et de poivre, puis réserver au chaud.',
+        part2Tag: 'Partie 2',
+        part2Title: 'Cuire le porc façon <em>jeyuk bokkeum</em>',
+        step5: '<strong>Préchauffer</strong> le four à 190 °C (375 °F).',
+        step6: '<strong>Mélanger</strong> dans un petit bol le <em>gochujang</em>, la sauce soya, le miel et l’huile de sésame.',
+        step7: '<strong>Chauffer</strong> l’huile végétale dans une grande poêle à feu moyen-vif. Faire revenir l’oignon émincé pendant 3 à 4 minutes jusqu’à ce qu’il devienne translucide.',
+        step8: '<strong>Ajouter</strong> l’ail, le gingembre et le porc haché. Cuire en émiettant la viande à la cuillère de bois pendant 6 à 8 minutes, jusqu’à ce que le porc soit bien doré.',
+        step9: '<strong>Verser</strong> la sauce au <em>gochujang</em> dans la poêle et bien mélanger. Laisser mijoter 2 minutes pour que la viande s’imprègne des saveurs, puis retirer du feu.',
+        part3Tag: 'Partie 3',
+        part3Title: 'Assembler et gratiner le pâté chinois',
+        step10: '<strong>Étaler</strong> uniformément le mélange de porc épicé au fond d’un plat allant au four de 20 cm × 30 cm (8 po × 12 po).',
+        step11: '<strong>Répartir</strong> le maïs en crème et le maïs en grains par-dessus la couche de viande.',
+        step12: '<strong>Couvrir</strong> délicatement avec la purée de pommes de terre au beurre noisette et lisser le dessus à l’aide d’une spatule ou tracer des motifs à la fourchette.',
+        step13: '<strong>Enfourner</strong> au centre du four pendant 25 minutes. Terminer la cuisson sous le gril (<em>broil</em>) pendant 2 à 3 minutes, jusqu’à ce que le dessus soit bien doré.',
+        step14: '<strong>Laisser reposer</strong> 5 minutes avant de servir, puis <strong>garnir</strong> d’oignons verts ciselés et d’une pincée de paprika.',
+        tipTitle: 'Astuce du chef & Accompagnement',
+        tipBody: 'Servez ce pâté chinois fusion avec les traditionnelles <strong>betteraves marinées</strong> du Québec ou une petite portion de <strong>kimchi</strong> croquant pour un contraste acidulé parfait.',
+        commentsTitle: 'Commentaires & Notes des lecteurs',
+        commentsSubtitle: 'Partagez votre expérience avec cette recette publiée en ligne',
+        commentsCount: '3 avis',
+        comment1: 'Quelle idée géniale ! Le beurre noisette dans la purée tamisée rend le dessus ultra crémeux, et le maïs sucré équilibre parfaitement le goût du <em>gochujang</em>. Toute la famille a adoré !',
+        comment2: 'En tant que fan de <em>jeyuk bokkeum</em>, j’étais curieux de voir ce mariage avec le pâté chinois. Ce n’est pas trop éloigné de l’original, mais les épices réveillent vraiment le plat.',
+        comment3: 'Recette super claire et facile à suivre ! Passer les pommes de terre au tamis fait toute la différence avant de passer sous le gril.',
+        formTitle: 'Laisser un commentaire',
+        formSubmit: 'Publier le commentaire',
+        placeholderName: 'Votre prénom',
+        placeholderCity: 'Votre ville (ex. Laval, QC)',
+        placeholderText: 'Votre avis sur cette recette...',
+        footerDesc: 'Plateforme éditoriale dédiée aux rencontres culinaires entre le patrimoine québécois et les saveurs coréennes contemporaines.',
+        footerMetaTitle: 'Fiche de publication',
+        footerMeta1: '<strong>Titre :</strong> Le Pâté Chinois « Jeyuk » au Beurre Noisette',
+        footerMeta2: "<strong>Structure :</strong> Ingrédients catégorisés & verbes à l'infinitif",
+        footerMeta3: '<strong>Statut :</strong> Publié en ligne • Accès public',
+        footerTagsTitle: 'Mots-clés de la recette',
+        footerCopyright: '© 2026 Cuisine Fusion Québec-Corée — Recette originale publiée sur le Web.'
+      },
+      en: {
+        topBanner: 'Published in the online culinary journal <strong>Quebec-Korea Fusion Kitchen</strong> • Creative Dossier & Original Recipe',
+        brandTitle: 'Quebec-Korea Fusion Kitchen',
+        brandSubtitle: 'Gastronomic Notebooks',
+        navRecipe: 'Recipe',
+        navAbout: "Author's Note",
+        navIngredients: 'Ingredients',
+        navPrep: 'Preparation',
+        navReviews: 'Reviews (3)',
+        shareBtn: 'Share',
+        shareCopied: 'Link copied!',
+        printBtn: 'Print / PDF',
+        crumbHome: 'Home',
+        crumbMains: 'Main Courses',
+        crumbClassics: 'Reimagined Classics',
+        crumbCurrent: '“Jeyuk” Pâté Chinois',
+        badgeFusion: '<i class="fa-solid fa-pepper-hot mr-1"></i> Korean-Québécois Fusion',
+        badgeOriginal: '<i class="fa-solid fa-star text-noisette mr-1"></i> Original Recipe',
+        heroTitle: 'Brown Butter “Jeyuk” Pâté Chinois',
+        heroSubtitle: 'A comforting meeting between Quebec’s iconic three-layer shepherd’s pie and the spicy, savory-sweet flavors of Korean <em>jeyuk bokkeum</em>, crowned with ultra-silky strained brown butter mashed potatoes.',
+        authorName: 'Student Culinary Creation',
+        authorMeta: 'Published Online • Category: Reimagined Classic',
+        ratingScore: '5.0',
+        ratingCount: '(18 ratings)',
+        metaPrepLabel: 'Prep Time',
+        metaCookLabel: 'Cook Time',
+        metaServingsLabel: 'Servings',
+        metaDiffLabel: 'Difficulty',
+        metaDiffValue: 'Easy',
+        diagramHeader: '<i class="fa-solid fa-layer-group text-gochujang mr-1.5"></i> 3-Layer Cross-Section',
+        diagramTag: 'Steak • Corn • Potatoes',
+        diagramGarnish1: 'Sliced green onions',
+        diagramGarnish2: 'Sweet paprika / Gochugaru',
+        layer3Sub: '3. Golden Gratin Top',
+        layer3Title: 'Strained brown butter mashed potatoes',
+        layer3Badge: 'Golden',
+        layer2Sub: '2. Sweet Center',
+        layer2Title: 'Cream-style & whole kernel sweet corn',
+        layer2Badge: 'Balance',
+        layer1Sub: '1. Savory-Spicy Base',
+        layer1Title: 'Spicy <em>jeyuk bokkeum</em> style pork',
+        diagramCaption: 'Faithful to the classic Quebec layering where sweet corn naturally balances the aromatic heat of marinated pork.',
+        aboutTitle: 'About This Creation',
+        aboutBadge: "Author's Note",
+        aboutP1: 'Traditional Quebec <em>pâté chinois</em> is built on a beloved family trilogy: <strong>steak, corn, and potatoes</strong>. For this original recipe, I wanted to honor that comforting three-layer structure while introducing a subtle twist inspired by my favorite Korean dish, <strong><em>jeyuk bokkeum</em></strong> (spicy <em>gochujang</em>-marinated pork).',
+        aboutP2: 'Why does this pairing work so well? Ground pork simmered with <em>gochujang</em>, garlic, ginger, and toasted sesame oil steps in for traditional ground beef with a rich, gently spiced umami depth. The middle layer of <strong>sweet corn</strong>—an ingredient cherished in both Quebec comfort food and modern Korean cooking—softens the heat. Finally, <strong>Yukon Gold potatoes passed through a fine sieve</strong> and whipped with nutty <strong>brown butter</strong> bake into a velvety, golden-brown crust.',
+        ingTitle: 'Ingredients',
+        ingSubtitle: 'Check off ingredients as you cook',
+        resetBtn: '<i class="fa-solid fa-rotate-left mr-1"></i> Uncheck all',
+        ingGroup1: 'For the spicy pork layer (jeyuk bokkeum):',
+        ing1_1: 'lean ground pork',
+        ing1_2: 'yellow onion, thinly sliced',
+        ing1_3: 'garlic, minced',
+        ing1_4: 'fresh ginger, grated',
+        ing1_5: 'Korean chili paste (<em>gochujang</em>)',
+        ing1_6: 'soy sauce',
+        ing1_7: 'honey (or brown sugar)',
+        ing1_8: 'toasted sesame oil',
+        ing1_9: 'vegetable oil (for cooking)',
+        ing1_10: 'Black pepper, to taste',
+        ingGroup2: 'For the sweet corn layer:',
+        ing2_1: 'cream-style sweet corn',
+        ing2_2: 'whole kernel sweet corn, drained',
+        ingGroup3: 'For the brown butter mashed potatoes:',
+        ing3_1: 'Yukon Gold potatoes, peeled and cubed',
+        ing3_2: 'unsalted butter',
+        ing3_3: 'warm milk',
+        ing3_4: 'Salt and white pepper, to taste',
+        ingGroup4: 'For garnish:',
+        ing4_1: 'green onions, finely sliced',
+        ing4_2: 'sweet paprika (or <em>gochugaru</em> chili flakes)',
+        prepTitle: 'Preparation',
+        prepSubtitle: 'Follow the three key stages for a seamless assembly',
+        part1Tag: 'Part 1',
+        part1Title: 'Prepare the brown butter mashed potatoes',
+        step1: '<strong>Boil</strong> the cubed potatoes in a large pot of salted water for 15 to 20 minutes, until fork-tender.',
+        step2: '<strong>Melt</strong> the butter in a small skillet over medium heat, stirring constantly until it foams, turns amber, and smells nutty. Remove immediately from heat so it does not burn.',
+        step3: '<strong>Drain</strong> the potatoes and pass them through a fine mesh sieve (or potato ricer) for an ultra-smooth, silky texture.',
+        step4: '<strong>Fold</strong> the brown butter and warm milk into the potatoes. Season with salt and white pepper, then cover to keep warm.',
+        part2Tag: 'Part 2',
+        part2Title: 'Cook the jeyuk bokkeum style pork',
+        step5: '<strong>Preheat</strong> the oven to 190 °C (375 °F).',
+        step6: '<strong>Whisk</strong> the <em>gochujang</em>, soy sauce, honey, and toasted sesame oil together in a small bowl.',
+        step7: '<strong>Heat</strong> the vegetable oil in a large skillet over medium-high heat. Sauté the sliced onion for 3 to 4 minutes until translucent.',
+        step8: '<strong>Add</strong> the garlic, ginger, and ground pork. Cook, breaking up the meat with a wooden spoon, for 6 to 8 minutes until nicely browned.',
+        step9: '<strong>Pour</strong> the <em>gochujang</em> sauce into the skillet and toss well to coat. Simmer for 2 minutes so the pork absorbs the flavors, then remove from heat.',
+        part3Tag: 'Part 3',
+        part3Title: 'Assemble and bake the pâté chinois',
+        step10: '<strong>Spread</strong> the spicy pork mixture evenly across the bottom of a 20 cm × 30 cm (8 in × 12 in) baking dish.',
+        step11: '<strong>Layer</strong> the cream-style corn and whole kernel corn evenly over the pork.',
+        step12: '<strong>Top</strong> gently with the brown butter mashed potatoes, smoothing the surface with a spatula or scoring ridges with a fork.',
+        step13: '<strong>Bake</strong> on the center oven rack for 25 minutes. Finish under the broiler for 2 to 3 minutes until the top turns deeply golden brown.',
+        step14: '<strong>Rest</strong> for 5 minutes before serving, then <strong>garnish</strong> with sliced green onions and a pinch of paprika.',
+        tipTitle: "Chef's Tip & Serving Pairing",
+        tipBody: 'Serve this fusion <em>pâté chinois</em> alongside traditional Quebec <strong>pickled beets</strong> or a small side of crisp <strong>kimchi</strong> for a bright, tangy contrast.',
+        commentsTitle: 'Reader Comments & Reviews',
+        commentsSubtitle: 'Share your thoughts on this online published recipe',
+        commentsCount: '3 reviews',
+        comment1: 'Such a brilliant twist! Browning the butter and straining the mash makes the topping ridiculously creamy, and the sweet corn balances the <em>gochujang</em> heat so well. My whole family loved it!',
+        comment2: 'As a huge fan of <em>jeyuk bokkeum</em>, I was curious how it would pair with shepherd’s pie. It stays true to the comforting original while waking up every layer.',
+        comment3: 'Super clear recipe and easy to follow! Passing the potatoes through a fine sieve makes all the difference before broiling.',
+        formTitle: 'Leave a Comment',
+        formSubmit: 'Post Comment',
+        placeholderName: 'Your first name',
+        placeholderCity: 'Your city (e.g., London, ON)',
+        placeholderText: 'Share your thoughts on this recipe...',
+        footerDesc: 'Editorial platform dedicated to culinary bridges between Quebec heritage and contemporary Korean flavors.',
+        footerMetaTitle: 'Publication Record',
+        footerMeta1: '<strong>Title:</strong> Brown Butter “Jeyuk” Pâté Chinois',
+        footerMeta2: '<strong>Structure:</strong> Categorized ingredients & action-verb steps',
+        footerMeta3: '<strong>Status:</strong> Published Online • Public Access',
+        footerTagsTitle: 'Recipe Keywords',
+        footerCopyright: '© 2026 Quebec-Korea Fusion Kitchen — Original recipe published on the Web.'
+      }
+    };
+
+    // Switch seamlessly between French (fr) and English (en)
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const btnFr = document.getElementById('lang-fr');
+      const btnEn = document.getElementById('lang-en');
+
+      if (lang === 'fr') {
+        btnFr.className = 'px-2.5 py-1.5 rounded-md text-xs font-bold bg-gochujang text-parchment transition';
+        btnEn.className = 'px-2.5 py-1.5 rounded-md text-xs font-bold text-espressoMuted hover:text-espresso transition';
+      } else {
+        btnEn.className = 'px-2.5 py-1.5 rounded-md text-xs font-bold bg-gochujang text-parchment transition';
+        btnFr.className = 'px-2.5 py-1.5 rounded-md text-xs font-bold text-espressoMuted hover:text-espresso transition';
+      }
+
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Update Share button & form placeholders
+      document.getElementById('copy-label').textContent = dict.shareBtn;
+      document.getElementById('comment-name').placeholder = dict.placeholderName;
+      document.getElementById('comment-city').placeholder = dict.placeholderCity;
+      document.getElementById('comment-text').placeholder = dict.placeholderText;
+
+      // Re-apply serving multiplier labels in the active language
+      setMultiplier(currentMultiplier);
+    }
+
+    // Toggle strikethrough when checking off ingredients
+    function toggleIngredient(checkbox) {
+      const item = checkbox.closest('.ingredient-item');
+      if (checkbox.checked) {
+        item.classList.add('checked');
+      } else {
+        item.classList.remove('checked');
+      }
+    }
+
+    // Reset all checkboxes
+    function resetCheckboxes() {
+      document.querySelectorAll('.recipe-checkbox').forEach((cb) => {
+        cb.checked = false;
+        cb.closest('.ingredient-item').classList.remove('checked');
+      });
+    }
+
+    // Scale quantities between 1x (6 portions/servings) and 2x (12 portions/servings)
+    function setMultiplier(mult) {
+      currentMultiplier = mult;
+      const btn1x = document.getElementById('btn-1x');
+      const btn2x = document.getElementById('btn-2x');
+      const heroPortions = document.getElementById('hero-portions');
+      const unitLabel = currentLang === 'fr' ? 'port.' : 'serv.';
+      const fullLabel = currentLang === 'fr' ? 'portions' : 'servings';
+
+      btn1x.textContent = `1× (6 ${unitLabel})`;
+      btn2x.textContent = `2× (12 ${unitLabel})`;
+
+      if (mult === 1) {
+        btn1x.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-espresso text-parchment transition';
+        btn2x.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-espressoMuted hover:text-espresso transition';
+        heroPortions.textContent = `6 ${fullLabel}`;
+      } else {
+        btn2x.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-espresso text-parchment transition';
+        btn1x.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-espressoMuted hover:text-espresso transition';
+        heroPortions.textContent = `12 ${fullLabel}`;
+      }
+
+      document.querySelectorAll('[data-base-fr]').forEach((el) => {
+        const attr = mult === 1 ? `data-base-${currentLang}` : `data-double-${currentLang}`;
+        el.textContent = el.getAttribute(attr);
+      });
+    }
+
+    // Copy recipe URL fallback compatible with iframes
+    function copyRecipeLink() {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'https://cuisine-fusion-qc.ca/recettes/pate-chinois-jeyuk-beurre-noisette';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const label = document.getElementById('copy-label');
+      label.textContent = translations[currentLang].shareCopied;
+      setTimeout(() => {
+        label.textContent = translations[currentLang].shareBtn;
+      }, 2000);
+    }
+
+    // Append new reader comment dynamically
+    function addComment(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('comment-name');
+      const cityInput = document.getElementById('comment-city');
+      const textInput = document.getElementById('comment-text');
+      const list = document.getElementById('comments-list');
+
+      const article = document.createElement('article');
+      article.className = 'p-4 rounded-2xl bg-parchment border border-gochujang/25';
+      const defaultBadge = currentLang === 'fr' ? '• Lecteur vérifié' : '• Verified reader';
+      const cityText = cityInput.value.trim() ? `• ${cityInput.value.trim()}` : defaultBadge;
+
+      article.innerHTML = `
+        <div class="flex items-center justify-between mb-1.5">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-sm text-espresso"></span>
+            <span class="text-xs text-espressoMuted"></span>
+          </div>
+          <div class="text-noisette text-xs">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+        </div>
+        <p class="text-sm text-espresso/90 leading-relaxed"></p>
+      `;
+
+      article.querySelector('span.font-bold').textContent = nameInput.value.trim();
+      article.querySelector('span.text-espressoMuted').textContent = cityText;
+      article.querySelector('p').textContent = textInput.value.trim();
+
+      list.prepend(article);
+      nameInput.value = '';
+      cityInput.value = '';
+      textInput.value = '';
+    }
+  </script>
+</body>
+</html>
